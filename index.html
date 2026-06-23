@@ -3,17 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AF Produções - Transformamos ideias em grandes experiências. Produção de eventos, marketing, publicidade, fotografia e vídeo em Angola.">
+    <meta name="keywords" content="produção eventos angola, marketing angola, fotografia angola, vídeo angola, comunicação corporativa">
     <title>AF Produções | Transformando Ideias em Grandes Experiências</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
     <style>
         :root {
             --black: #0a0a0a;
             --gold: #c9a96e;
+            --gold-light: #d4b87a;
             --gold-dark: #b8941f;
+            --gold-gradient: linear-gradient(135deg, #c9a96e, #b8941f);
             --white: #ffffff;
-            --gray: #1a1a1a;
-            --light-gray: #2a2a2a;
-            --text-gray: #e0e0e0;
+            --gray-900: #0d0d0d;
+            --gray-800: #1a1a1a;
+            --gray-700: #2a2a2a;
+            --gray-600: #333333;
+            --gray-500: #555555;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.3);
+            --shadow-md: 0 5px 30px rgba(0,0,0,0.5);
+            --shadow-lg: 0 15px 50px rgba(0,0,0,0.7);
+            --shadow-gold: 0 10px 30px rgba(201, 169, 110, 0.3);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 20px;
         }
 
         * {
@@ -22,410 +37,1360 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--black);
-            color: var(--white);
-            line-height: 1.6;
-            overflow-x: hidden;
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
         }
 
-        /* Header & Navigation */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--black);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s;
+            mix-blend-mode: difference;
+        }
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.05s;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--gray-800); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--gold-gradient);
+            border-radius: 5px;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s, visibility 0.6s;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader-content {
+            text-align: center;
+        }
+        .preloader-logo {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 5px;
+            animation: logoPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes logoPulse {
+            0%, 100% { opacity: 0.5; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        .preloader-bar {
+            width: 200px;
+            height: 3px;
+            background: var(--gray-700);
+            border-radius: 3px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .preloader-progress {
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 3px;
+            width: 0%;
+            animation: loading 1.5s ease-in-out forwards;
+        }
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Particles Background */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* Header */
         header {
             position: fixed;
+            top: 0;
             width: 100%;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--gold);
-            transition: all 0.3s;
+            z-index: 10000;
+            transition: var(--transition);
         }
-
-        .nav-container {
-            max-width: 1200px;
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.8);
+        }
+        .header-top {
+            background: var(--gray-900);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            transition: var(--transition);
+        }
+        header.scrolled .header-top {
+            transform: translateY(-100%);
+            margin-bottom: -40px;
+            opacity: 0;
+        }
+        .header-top-content {
+            max-width: 1300px;
             margin: 0 auto;
-            padding: 1rem 2rem;
+            padding: 0 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: bold;
+        .header-top-content a {
             color: var(--gold);
             text-decoration: none;
-            letter-spacing: 2px;
+            margin-left: 1rem;
+            transition: var(--transition);
         }
-
-        .logo span {
+        .header-top-content a:hover {
             color: var(--white);
         }
-
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+        .logo-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-sub {
+            color: var(--white);
+            font-weight: 300;
+            font-size: 1rem;
+        }
         .nav-menu {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 0.3rem;
+            align-items: center;
         }
-
         .nav-menu a {
-            color: var(--white);
+            color: var(--text-secondary);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            transition: var(--transition);
             position: relative;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
         }
-
-        .nav-menu a:hover, .nav-menu a.active {
+        .nav-menu a:hover,
+        .nav-menu a.active {
             color: var(--gold);
+            background: rgba(201, 169, 110, 0.08);
         }
-
-        .nav-menu a::after {
+        .nav-menu a::before {
             content: '';
             position: absolute;
-            bottom: -5px;
-            left: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 0;
             height: 2px;
             background: var(--gold);
             transition: width 0.3s;
         }
-
-        .nav-menu a:hover::after, .nav-menu a.active::after {
-            width: 100%;
+        .nav-menu a:hover::before,
+        .nav-menu a.active::before {
+            width: 60%;
+        }
+        .nav-cta {
+            background: var(--gold-gradient) !important;
+            color: var(--black) !important;
+            padding: 0.7rem 1.8rem !important;
+            border-radius: 50px !important;
+            font-weight: 700 !important;
+            margin-left: 1rem;
+            box-shadow: var(--shadow-gold);
+        }
+        .nav-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 169, 110, 0.5) !important;
         }
 
         .hamburger {
             display: none;
             cursor: pointer;
-            font-size: 1.5rem;
-            color: var(--gold);
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            position: relative;
+            z-index: 10001;
+        }
+        .hamburger span {
+            display: block;
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            margin: 6px auto;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
         }
 
         /* Hero Section */
         .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%230a0a0a"/><circle cx="500" cy="500" r="300" fill="%23c9a96e" opacity="0.1"/><circle cx="1200" cy="300" r="400" fill="%23c9a96e" opacity="0.05"/></svg>');
-            background-size: cover;
-            background-position: center;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
         }
-
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: -2;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(201,169,110,0.15) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
         .hero-content {
-            max-width: 800px;
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
         }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            color: var(--gold);
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            color: var(--text-gray);
-        }
-
-        .cta-button {
+        .hero-badge {
             display: inline-block;
-            padding: 1rem 2.5rem;
-            background: var(--gold);
-            color: var(--black);
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            transition: all 0.3s;
-            border: 2px solid var(--gold);
-        }
-
-        .cta-button:hover {
-            background: transparent;
+            background: rgba(201, 169, 110, 0.15);
+            border: 1px solid rgba(201, 169, 110, 0.4);
             color: var(--gold);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(201, 169, 110, 0.3);
+            padding: 0.6rem 2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.15;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero h1 .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero h1 .typed-text {
+            color: var(--gold);
+            position: relative;
+        }
+        .hero h1 .typed-text::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: var(--gold);
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1.1rem 2.8rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: var(--black);
+            border: none;
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(201, 169, 110, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        .hero-scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            position: relative;
+        }
+        .hero-scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: scrollDot 2s infinite;
+        }
+        @keyframes scrollDot {
+            0% { top: 8px; opacity: 1; }
+            100% { top: 35px; opacity: 0; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
         }
 
         /* Sections */
         section {
-            padding: 5rem 2rem;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: var(--gold);
+            padding: 7rem 2rem;
             position: relative;
         }
-
-        .section-title::after {
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        .section-subtitle {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .section-title span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-divider {
+            width: 100px;
+            height: 4px;
+            background: var(--gold-gradient);
+            margin: 0 auto;
+            border-radius: 2px;
+            position: relative;
+        }
+        .section-divider::after {
             content: '';
-            display: block;
-            width: 80px;
-            height: 3px;
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
             background: var(--gold);
-            margin: 1rem auto;
+            border-radius: 50%;
+            animation: dividerPulse 2s infinite;
+        }
+        @keyframes dividerPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.6); }
+            50% { box-shadow: 0 0 0 15px rgba(201, 169, 110, 0); }
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
+        /* Stats Section */
+        .stats-section {
+            background: var(--gray-900);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        .stat-item {
+            padding: 2rem;
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
         }
 
         /* About Section */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 5rem;
             align-items: center;
         }
-
-        .about-text h3 {
-            color: var(--gold);
-            margin: 1.5rem 0 1rem;
+        .about-image-wrapper {
+            position: relative;
         }
-
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        .about-experience {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            background: var(--gold-gradient);
+            color: var(--black);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-gold);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .about-experience h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
         .mission-vision {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 2rem;
+            gap: 1.5rem;
             margin: 2rem 0;
         }
-
         .mv-card {
-            background: var(--gray);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border-left: 4px solid var(--gold);
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .team-member {
-            background: var(--gray);
+            background: var(--gray-800);
             padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
-            transition: transform 0.3s;
+            border-radius: var(--border-radius);
+            border: 1px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
-
-        .team-member:hover {
+        .mv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+        .mv-card:hover::before {
+            opacity: 0.05;
+        }
+        .mv-card:hover {
+            border-color: var(--gold);
             transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
         }
-
-        .team-member i {
-            font-size: 3rem;
+        .mv-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .mv-icon {
+            font-size: 2rem;
             color: var(--gold);
             margin-bottom: 1rem;
+        }
+        .mv-card h4 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+        .values-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .value-tag {
+            background: rgba(201, 169, 110, 0.08);
+            color: var(--gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .value-tag:hover {
+            background: rgba(201, 169, 110, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .team-card {
+            background: var(--gray-800);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        .team-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gold-gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .team-card:hover::after {
+            transform: scaleX(1);
+        }
+        .team-avatar {
+            width: 100%;
+            height: 220px;
+            background: var(--gray-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+        .team-avatar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .team-card:hover .team-avatar::before {
+            opacity: 0.1;
+        }
+        .team-info {
+            padding: 2rem 1.5rem;
+        }
+        .team-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+        .team-role {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .team-social a {
+            width: 35px;
+            height: 35px;
+            background: rgba(201, 169, 110, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .team-social a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
         }
 
         /* Services Section */
+        .services-section {
+            background: var(--gray-900);
+            position: relative;
+        }
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 2rem;
         }
-
         .service-card {
-            background: var(--gray);
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
-            transition: all 0.3s;
-            border: 1px solid transparent;
-        }
-
-        .service-card:hover {
-            border-color: var(--gold);
-            transform: translateY(-10px);
-        }
-
-        .service-card i {
-            font-size: 3rem;
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        /* Portfolio */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .portfolio-item {
+            background: var(--gray-800);
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
             position: relative;
             overflow: hidden;
-            border-radius: 10px;
-            height: 250px;
+            border: 1px solid transparent;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold-gradient);
+            transition: height 0.4s;
+        }
+        .service-card:hover::before {
+            height: 100%;
+        }
+        .service-card:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        .service-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(201, 169, 110, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon-wrapper {
+            background: var(--gold-gradient);
+            color: var(--black);
+            transform: rotateY(180deg);
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        .service-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .service-link:hover {
+            gap: 1rem;
         }
 
+        /* Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--text-secondary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--gold-gradient);
+            border-color: transparent;
+            color: var(--black);
+            box-shadow: var(--shadow-gold);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            height: 320px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .portfolio-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
         .portfolio-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s;
+            transition: transform 0.6s;
         }
-
         .portfolio-item:hover img {
             transform: scale(1.1);
         }
-
         .portfolio-overlay {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(0,0,0,0.8);
-            padding: 1rem;
-            transform: translateY(100%);
-            transition: transform 0.3s;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s;
         }
-
         .portfolio-item:hover .portfolio-overlay {
-            transform: translateY(0);
+            opacity: 1;
         }
-
-        /* Partners */
-        .partners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 2rem;
-            align-items: center;
+        .portfolio-overlay h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
         }
-
-        .partner-logo {
-            background: var(--gray);
-            padding: 1.5rem;
-            border-radius: 10px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .partner-logo:hover {
-            background: var(--light-gray);
-            transform: scale(1.05);
-        }
-
-        /* News */
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .news-card {
-            background: var(--gray);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s;
-        }
-
-        .news-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .news-content {
-            padding: 1.5rem;
-        }
-
-        .news-date {
+        .portfolio-overlay p {
             color: var(--gold);
             font-size: 0.9rem;
         }
+        .portfolio-zoom {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 1.2rem;
+            transform: scale(0);
+            transition: transform 0.4s;
+        }
+        .portfolio-item:hover .portfolio-zoom {
+            transform: scale(1);
+        }
 
-        /* Contact */
+        /* Artists Section */
+        .artists-section {
+            background: var(--gray-900);
+        }
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .artist-card {
+            background: var(--gray-800);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .artist-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+        .artist-card:hover::after {
+            opacity: 0.05;
+        }
+        .artist-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+        .artist-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        .artist-avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(201, 169, 110, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: var(--gold);
+            border: 3px solid transparent;
+            transition: var(--transition);
+        }
+        .artist-card:hover .artist-avatar {
+            border-color: var(--gold);
+            transform: scale(1.1);
+        }
+        .artist-category {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--black);
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--black);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: var(--gray-800);
+            padding: 3rem 2.5rem;
+            border-radius: var(--border-radius);
+            position: relative;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+        .testimonial-quote {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.1;
+            font-family: serif;
+            line-height: 1;
+        }
+        .testimonial-stars {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        .testimonial-author-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Contact Section */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 4rem;
         }
-
-        .contact-form input,
-        .contact-form textarea {
+        .contact-form-wrapper {
+            background: var(--gray-800);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
             width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            background: var(--gray);
-            border: 1px solid var(--light-gray);
-            border-radius: 5px;
+            padding: 1.1rem;
+            background: var(--gray-700);
+            border: 2px solid transparent;
+            border-radius: 12px;
             color: var(--white);
             font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
         }
-
-        .contact-form textarea {
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1);
+            background: var(--gray-600);
+        }
+        .form-group textarea {
             height: 150px;
             resize: vertical;
         }
-
-        .contact-info {
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold-gradient);
+            color: var(--black);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--black);
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .contact-info-cards {
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
         }
-
-        .contact-item {
+        .contact-card {
+            background: var(--gray-800);
+            padding: 2rem;
+            border-radius: var(--border-radius);
             display: flex;
-            align-items: center;
-            gap: 1rem;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: var(--transition);
+            cursor: default;
         }
-
-        .contact-item i {
-            font-size: 1.5rem;
-            color: var(--gold);
-            width: 40px;
-            height: 40px;
+        .contact-card:hover {
+            transform: translateX(15px);
+            box-shadow: var(--shadow-md);
+            background: var(--gray-700);
+        }
+        .contact-card-icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(201, 169, 110, 0.1);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--gray);
-            border-radius: 50%;
-        }
-
-        /* Social */
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--gray);
+            font-size: 1.4rem;
             color: var(--gold);
-            border-radius: 50%;
-            font-size: 1.5rem;
-            transition: all 0.3s;
-            text-decoration: none;
+            flex-shrink: 0;
+            transition: var(--transition);
         }
-
-        .social-links a:hover {
-            background: var(--gold);
+        .contact-card:hover .contact-card-icon {
+            background: var(--gold-gradient);
             color: var(--black);
-            transform: translateY(-5px);
+            transform: rotate(360deg);
+        }
+        .social-links-large {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .social-link {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-700);
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .social-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        .social-link:hover {
+            color: var(--black);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-gold);
+        }
+        .social-link i {
+            position: relative;
+            z-index: 1;
         }
 
         /* Footer */
         footer {
-            background: var(--gray);
+            background: var(--gray-900);
+            border-top: 3px solid var(--gold);
+            padding: 4rem 2rem 2rem;
+            position: relative;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto 3rem;
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-col ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        .footer-bottom {
             text-align: center;
-            padding: 2rem;
-            border-top: 2px solid var(--gold);
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-600);
+            color: var(--text-secondary);
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 100000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--gray-800);
+            padding: 4rem;
+            border-radius: var(--border-radius);
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+            border: 1px solid var(--gold);
+            box-shadow: var(--shadow-lg);
+            animation: modalIn 0.4s ease;
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.8) translateY(30px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--gold);
+        }
+        .modal-icon {
+            font-size: 5rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+            animation: modalIconPop 0.6s ease 0.2s both;
+        }
+        @keyframes modalIconPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
         }
 
         /* WhatsApp Float */
@@ -433,154 +1398,333 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
+            width: 65px;
+            height: 65px;
             background: #25D366;
             color: white;
-            width: 60px;
-            height: 60px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2rem;
             text-decoration: none;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-            z-index: 999;
-            transition: all 0.3s;
+            box-shadow: 0 5px 30px rgba(37, 211, 102, 0.5);
+            z-index: 9999;
+            transition: var(--transition);
             animation: pulse 2s infinite;
         }
-
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
+            0%, 100% { box-shadow: 0 5px 30px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 5px 60px rgba(37, 211, 102, 0.9); }
         }
-
         .whatsapp-float:hover {
-            transform: scale(1.1);
+            transform: scale(1.15);
             animation: none;
         }
 
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold-gradient);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-gold);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(201, 169, 110, 0.6);
+        }
+
         /* Responsive */
-        @media (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 70px;
-                flex-direction: column;
-                background: rgba(10, 10, 10, 0.98);
-                width: 100%;
-                text-align: center;
-                transition: 0.3s;
-                padding: 2rem;
-                gap: 1.5rem;
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
-
+        @media (max-width: 1024px) {
             .about-grid,
             .contact-grid {
                 grid-template-columns: 1fr;
             }
-
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(30px);
+                width: 100%;
+                height: 100vh;
+                padding: 120px 2rem 2rem;
+                gap: 0.8rem;
+                transition: var(--transition);
+                overflow-y: auto;
+                z-index: 10000;
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .nav-cta {
+                margin-left: 0;
+                text-align: center;
+                width: 100%;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .services-grid,
+            .portfolio-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
             .mission-vision {
                 grid-template-columns: 1fr;
             }
-
-            section {
-                padding: 3rem 1rem;
+            .header-top {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <nav class="nav-container">
-            <a href="#" class="logo">AF<span>Produções</span></a>
-            <ul class="nav-menu">
-                <li><a href="#home" class="active">Início</a></li>
-                <li><a href="#about">Sobre Nós</a></li>
-                <li><a href="#services">Serviços</a></li>
-                <li><a href="#portfolio">Portfólio</a></li>
-                <li><a href="#partners">Parceiros</a></li>
-                <li><a href="#news">Notícias</a></li>
-                <li><a href="#contact">Contactos</a></li>
-            </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">AF</div>
+            <div class="preloader-bar">
+                <div class="preloader-progress"></div>
             </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-top">
+            <div class="header-top-content">
+                <span><i class="fas fa-phone"></i> +244 900 000 000</span>
+                <div>
+                    <a href="mailto:info@afproducoes.ao"><i class="fas fa-envelope"></i> info@afproducoes.ao</a>
+                    <a href="#"><i class="fas fa-clock"></i> Seg-Sáb: 8h-18h</a>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-text">AF</span>
+                <span class="logo-sub">Produções</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="active" data-section="home">Início</a></li>
+                <li><a href="#about" data-section="about">Sobre</a></li>
+                <li><a href="#services" data-section="services">Serviços</a></li>
+                <li><a href="#portfolio" data-section="portfolio">Portfólio</a></li>
+                <li><a href="#artists" data-section="artists">Artistas</a></li>
+                <li><a href="#testimonials" data-section="testimonials">Clientes</a></li>
+                <li><a href="#contact" data-section="contact">Contactos</a></li>
+                <li><a href="#contact" class="nav-cta">Orçamento</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
     </header>
 
+    <!-- Hero Section -->
     <section id="home" class="hero">
+        <div class="hero-overlay"></div>
         <div class="hero-content">
-            <h1>Transformamos ideias em grandes experiências.</h1>
-            <p>Sua parceira em produção de eventos, marketing, fotografia e comunicação corporativa em Angola.</p>
-            <a href="#contact" class="cta-button">Solicitar Orçamento</a>
+            <span class="hero-badge">Desde 2024 em Angola</span>
+            <h1>Transformamos <span class="gold-text">ideias</span><br>em <span class="typed-text" id="typed"></span></h1>
+            <p>Produção de eventos, marketing, publicidade, fotografia e vídeo. Somos a ponte entre a sua visão e a realidade.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Solicitar Orçamento</a>
+                <a href="#portfolio" class="btn btn-outline">Ver Portfólio</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span></span>
         </div>
     </section>
 
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-number counter" data-target="150">0</div>
+                    <div class="stat-label">Eventos Realizados</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number counter" data-target="15">0</div>
+                    <div class="stat-label">Artistas no Elenco</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-number counter" data-target="50">0</div>
+                    <div class="stat-label">Clientes Satisfeitos</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-number counter" data-target="5">0</div>
+                    <div class="stat-label">Anos de Experiência</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
     <section id="about">
         <div class="container">
-            <h2 class="section-title">Sobre a AF Produções</h2>
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">Quem Somos</p>
+                <h2 class="section-title">Conheça a <span>AF Produções</span></h2>
+                <div class="section-divider"></div>
+            </div>
             <div class="about-grid">
-                <div class="about-text">
-                    <p>A AF Produções nasceu com o propósito de transformar o cenário artístico e cultural angolano. Desde nossa fundação, trabalhamos incansavelmente para promover, desenvolver e valorizar talentos artísticos, oferecendo oportunidades de crescimento profissional e contribuindo para o fortalecimento da cultura e do entretenimento em Angola.</p>
+                <div data-aos="fade-right">
+                    <p style="font-size: 1.1rem; margin-bottom: 2rem;">A AF Produções nasceu com o propósito de transformar o cenário artístico e cultural angolano. Desde nossa fundação, trabalhamos incansavelmente para promover, desenvolver e valorizar talentos artísticos.</p>
                     
                     <div class="mission-vision">
-                        <div class="mv-card">
-                            <h3><i class="fas fa-bullseye"></i> Missão</h3>
-                            <p>Promover, desenvolver e valorizar talentos artísticos, oferecendo oportunidades de crescimento profissional e contribuindo para o fortalecimento da cultura e do entretenimento.</p>
+                        <div class="mv-card" data-aos="zoom-in" data-aos-delay="100">
+                            <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+                            <h4>Missão</h4>
+                            <p>Promover, desenvolver e valorizar talentos artísticos, oferecendo oportunidades de crescimento profissional e contribuindo para o fortalecimento da cultura.</p>
                         </div>
-                        <div class="mv-card">
-                            <h3><i class="fas fa-eye"></i> Visão</h3>
+                        <div class="mv-card" data-aos="zoom-in" data-aos-delay="200">
+                            <div class="mv-icon"><i class="fas fa-eye"></i></div>
+                            <h4>Visão</h4>
                             <p>Ser uma produtora de referência em Angola e além-fronteiras, reconhecida pela qualidade, inovação e impacto positivo no desenvolvimento artístico.</p>
                         </div>
                     </div>
 
-                    <h3>Nossos Valores</h3>
-                    <p>Profissionalismo • Ética • Criatividade • Compromisso • Respeito • Trabalho em equipa • Valorização da cultura</p>
+                    <h4 style="color: var(--gold); margin-bottom: 1rem;">Nossos Valores</h4>
+                    <div class="values-list">
+                        <span class="value-tag">Profissionalismo</span>
+                        <span class="value-tag">Ética</span>
+                        <span class="value-tag">Criatividade</span>
+                        <span class="value-tag">Compromisso</span>
+                        <span class="value-tag">Respeito</span>
+                        <span class="value-tag">Trabalho em Equipa</span>
+                        <span class="value-tag">Valorização Cultural</span>
+                    </div>
                 </div>
-                <div>
-                    <h3 style="color: var(--gold); margin-bottom: 2rem;">Nossa Equipa</h3>
-                    <div class="team-grid">
-                        <div class="team-member">
-                            <i class="fas fa-user-tie"></i>
+                <div class="about-image-wrapper" data-aos="fade-left">
+                    <div class="about-image">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 700'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%231a1a1a'/%3E%3Cstop offset='100%25' style='stop-color:%230a0a0a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='600' height='700'/%3E%3Ccircle cx='300' cy='350' r='150' fill='%23c9a96e' opacity='0.1'/%3E%3Ctext x='300' y='360' text-anchor='middle' fill='%23c9a96e' font-size='60' font-weight='bold'%3EAF%3C/text%3E%3C/svg%3E" alt="AF Produções">
+                    </div>
+                    <div class="about-experience">
+                        <h3>5+</h3>
+                        <p>Anos de<br>Experiência</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team -->
+            <div style="margin-top: 6rem;">
+                <div class="section-header" data-aos="fade-up">
+                    <p class="section-subtitle">Nossa Equipa</p>
+                    <h2 class="section-title">Direção <span>Executiva</span></h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+                        <div class="team-info">
                             <h4>Ariclene Francisco</h4>
-                            <p>CEO e Fundador</p>
+                            <p class="team-role">CEO e Fundador</p>
+                            <p>Liderança estratégica e supervisão geral</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
                         </div>
-                        <div class="team-member">
-                            <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="team-avatar"><i class="fas fa-user"></i></div>
+                        <div class="team-info">
                             <h4>Adilson Sonhe</h4>
-                            <p>Diretor Geral</p>
+                            <p class="team-role">Diretor Geral</p>
+                            <p>Coordenação das atividades e projetos</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
                         </div>
-                        <div class="team-member">
-                            <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="team-avatar"><i class="fas fa-bullhorn"></i></div>
+                        <div class="team-info">
                             <h4>Lemos</h4>
-                            <p>Marketing e Publicidade</p>
+                            <p class="team-role">Dir. Marketing e Publicidade</p>
+                            <p>Divulgação da marca e campanhas</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
                         </div>
-                        <div class="team-member">
-                            <i class="fas fa-user"></i>
+                    </div>
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="team-avatar"><i class="fas fa-user"></i></div>
+                        <div class="team-info">
                             <h4>Graciete</h4>
-                            <p>Administração</p>
+                            <p class="team-role">Secretária e Porta-Voz</p>
+                            <p>Gestão administrativa e comunicação</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
                         </div>
-                        <div class="team-member">
-                            <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="team-avatar"><i class="fas fa-paint-brush"></i></div>
+                        <div class="team-info">
                             <h4>Barénio</h4>
-                            <p>Diretor Artístico</p>
+                            <p class="team-role">Diretor Artístico</p>
+                            <p>Desenvolvimento artístico e criativo</p>
+                            <div class="team-social">
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -588,258 +1732,585 @@
         </div>
     </section>
 
-    <section id="services" style="background: var(--gray);">
+    <!-- Services Section -->
+    <section id="services" class="services-section">
         <div class="container">
-            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">O Que Fazemos</p>
+                <h2 class="section-title">Nossos <span>Serviços</span></h2>
+                <div class="section-divider"></div>
+            </div>
             <div class="services-grid">
-                <div class="service-card">
-                    <i class="fas fa-calendar-check"></i>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-icon-wrapper"><i class="fas fa-calendar-check"></i></div>
                     <h3>Produção de Eventos</h3>
-                    <p>Eventos corporativos, conferências, seminários e espetáculos com excelência e profissionalismo.</p>
+                    <p>Organização completa de eventos corporativos, conferências, seminários e espetáculos com excelência e profissionalismo.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-bullhorn"></i>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon-wrapper"><i class="fas fa-bullhorn"></i></div>
                     <h3>Marketing e Publicidade</h3>
-                    <p>Estratégias de comunicação, gestão de redes sociais e campanhas promocionais.</p>
+                    <p>Estratégias integradas de comunicação, gestão de redes sociais e campanhas promocionais de alto impacto.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-camera"></i>
-                    <h3>Fotografia e Vídeo</h3>
-                    <p>Registo profissional de eventos, videoclipes, documentários e produções audiovisuais.</p>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon-wrapper"><i class="fas fa-camera"></i></div>
+                    <h3>Fotografia e Videografia</h3>
+                    <p>Registo profissional de eventos, videoclipes, documentários e produções audiovisuais com equipamentos de ponta.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-users"></i>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon-wrapper"><i class="fas fa-users"></i></div>
                     <h3>Gestão de Imagem</h3>
-                    <p>Comunicação corporativa, assessoria de imprensa e gestão de reputação.</p>
+                    <p>Comunicação corporativa, assessoria de imprensa e gestão de reputação institucional para empresas e artistas.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-music"></i>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon-wrapper"><i class="fas fa-music"></i></div>
                     <h3>Produção Musical</h3>
-                    <p>Produção de músicas, videoclipes e desenvolvimento artístico completo.</p>
+                    <p>Produção fonográfica, gravação, mistura e masterização de músicas com qualidade profissional de estúdio.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="service-card">
-                    <i class="fas fa-handshake"></i>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon-wrapper"><i class="fas fa-handshake"></i></div>
                     <h3>Consultoria Artística</h3>
-                    <p>Orientação criativa, planeamento de espetáculos e desenvolvimento de carreira.</p>
+                    <p>Orientação criativa, planeamento de carreira e desenvolvimento de identidade artística para talentos.</p>
+                    <a href="#contact" class="service-link">Saber mais <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Portfolio Section -->
     <section id="portfolio">
         <div class="container">
-            <h2 class="section-title">Portfólio</h2>
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">Trabalhos Realizados</p>
+                <h2 class="section-title">Nosso <span>Portfólio</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="portfolio-filters" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="eventos">Eventos</button>
+                <button class="filter-btn" data-filter="musica">Música</button>
+                <button class="filter-btn" data-filter="video">Vídeo</button>
+                <button class="filter-btn" data-filter="corporativo">Corporativo</button>
+            </div>
             <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a1a1a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Evento Corporativo</text></svg>" alt="Evento">
+                <div class="portfolio-item" data-category="eventos" data-aos="zoom-in">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%232a2a2a'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23c9a96e' font-size='18'%3EConferência Empresarial%3C/text%3E%3C/svg%3E" alt="Evento">
+                    <div class="portfolio-zoom"><i class="fas fa-search-plus"></i></div>
                     <div class="portfolio-overlay">
-                        <h4>Conferência Empresarial 2024</h4>
-                        <p>Produção completa para 500 participantes</p>
+                        <h4>Conferência Anual 2025</h4>
+                        <p>Eventos Corporativos</p>
                     </div>
                 </div>
-                <div class="portfolio-item">
-                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232a2a2a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Showcase Musical</text></svg>" alt="Showcase">
+                <div class="portfolio-item" data-category="musica" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%231a1a1a'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23c9a96e' font-size='18'%3EShowcase Musical%3C/text%3E%3C/svg%3E" alt="Showcase">
+                    <div class="portfolio-zoom"><i class="fas fa-search-plus"></i></div>
                     <div class="portfolio-overlay">
                         <h4>Showcase AF Produções</h4>
-                        <p>Lançamento de novos talentos</p>
+                        <p>Música ao Vivo</p>
                     </div>
                 </div>
-                <div class="portfolio-item">
-                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a1a1a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Videoclipe</text></svg>" alt="Videoclipe">
+                <div class="portfolio-item" data-category="video" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%232a2a2a'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23c9a96e' font-size='18'%3EProdução de Videoclipe%3C/text%3E%3C/svg%3E" alt="Videoclipe">
+                    <div class="portfolio-zoom"><i class="fas fa-search-plus"></i></div>
                     <div class="portfolio-overlay">
-                        <h4>Produção de Videoclipe</h4>
-                        <p>Artista: JF - Lançamento 2024</p>
+                        <h4>Videoclipe JF</h4>
+                        <p>Produção Audiovisual</p>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="corporativo" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%231a1a1a'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='%23c9a96e' font-size='18'%3EComunicação Corporativa%3C/text%3E%3C/svg%3E" alt="Corporativo">
+                    <div class="portfolio-zoom"><i class="fas fa-search-plus"></i></div>
+                    <div class="portfolio-overlay">
+                        <h4>Campanha Institucional</h4>
+                        <p>Gestão de Imagem</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="partners" style="background: var(--gray);">
+    <!-- Artists Section -->
+    <section id="artists" class="artists-section">
         <div class="container">
-            <h2 class="section-title">Clientes e Parceiros</h2>
-            <div class="partners-grid">
-                <div class="partner-logo">
-                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
-                    <p>Empresa Parceira 1</p>
-                </div>
-                <div class="partner-logo">
-                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
-                    <p>Empresa Parceira 2</p>
-                </div>
-                <div class="partner-logo">
-                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
-                    <p>Empresa Parceira 3</p>
-                </div>
-                <div class="partner-logo">
-                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
-                    <p>Empresa Parceira 4</p>
-                </div>
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">Elenco Artístico</p>
+                <h2 class="section-title">Nossos <span>Artistas</span></h2>
+                <div class="section-divider"></div>
             </div>
-            <div style="text-align: center; margin-top: 3rem;">
-                <blockquote style="font-style: italic; color: var(--text-gray);">
-                    "A AF Produções superou todas as nossas expectativas. Profissionalismo e criatividade excepcionais!"
-                </blockquote>
-                <p style="color: var(--gold); margin-top: 1rem;">— Cliente Corporativo</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="news">
-        <div class="container">
-            <h2 class="section-title">Notícias e Eventos</h2>
-            <div class="news-grid">
-                <div class="news-card">
-                    <div class="news-content">
-                        <p class="news-date">15 Junho 2026</p>
-                        <h3>Lançamento do Novo Videoclipe de JF</h3>
-                        <p>Estamos orgulhosos de anunciar o lançamento do mais recente trabalho do nosso artista JF.</p>
-                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
-                    </div>
+            <div class="artists-grid">
+                <div class="artist-card" data-aos="flip-left" data-aos-delay="0">
+                    <div class="artist-avatar"><i class="fas fa-microphone"></i></div>
+                    <h3>JF</h3>
+                    <span class="artist-category">Músico</span>
                 </div>
-                <div class="news-card">
-                    <div class="news-content">
-                        <p class="news-date">10 Junho 2026</p>
-                        <h3>AF Produções Anuncia Showcase Anual</h3>
-                        <p>Prepare-se para uma noite inesquecível com todos os artistas do nosso elenco.</p>
-                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
-                    </div>
+                <div class="artist-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="artist-avatar"><i class="fas fa-headphones"></i></div>
+                    <h3>Relíquias</h3>
+                    <span class="artist-category">DJ</span>
                 </div>
-                <div class="news-card">
-                    <div class="news-content">
-                        <p class="news-date">5 Junho 2026</p>
-                        <h3>Parceria Estratégica com Empresa de Eventos</h3>
-                        <p>Nova parceria promete revolucionar o mercado de eventos em Angola.</p>
-                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
-                    </div>
+                <div class="artist-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="artist-avatar"><i class="fas fa-headphones"></i></div>
+                    <h3>BIX</h3>
+                    <span class="artist-category">DJ</span>
+                </div>
+                <div class="artist-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="artist-avatar"><i class="fas fa-guitar"></i></div>
+                    <h3>Team Açúcar</h3>
+                    <span class="artist-category">Grupo Musical</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" style="background: var(--gray);">
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
         <div class="container">
-            <h2 class="section-title">Entre em Contacto</h2>
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">Depoimentos</p>
+                <h2 class="section-title">O Que Dizem <span>Nossos Clientes</span></h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">A AF Produções superou todas as nossas expectativas. Profissionalismo, criatividade e atenção aos detalhes excepcionais. Recomendo vivamente!</p>
+                    <div class="testimonial-author-info">
+                        <div class="testimonial-avatar">EP</div>
+                        <div>
+                            <p class="testimonial-author">Empresa Parceira</p>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Cliente Corporativo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">Trabalhar com a equipa da AF Produções foi uma experiência incrível. Transformaram o nosso evento num verdadeiro espetáculo inesquecível.</p>
+                    <div class="testimonial-author-info">
+                        <div class="testimonial-avatar">OE</div>
+                        <div>
+                            <p class="testimonial-author">Organização Eventos</p>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Parceiro Estratégico</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-quote">"</div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">A qualidade da produção musical e o acompanhamento artístico são impressionantes. Uma produtora que realmente valoriza o talento angolano.</p>
+                    <div class="testimonial-author-info">
+                        <div class="testimonial-avatar">AI</div>
+                        <div>
+                            <p class="testimonial-author">Artista Independente</p>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Músico</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <p class="section-subtitle">Fale Connosco</p>
+                <h2 class="section-title">Solicite um <span>Orçamento</span></h2>
+                <div class="section-divider"></div>
+            </div>
             <div class="contact-grid">
-                <form class="contact-form">
-                    <input type="text" placeholder="Seu nome completo" required>
-                    <input type="email" placeholder="Seu melhor e-mail" required>
-                    <input type="tel" placeholder="Seu telefone">
-                    <textarea placeholder="Descreva seu projeto ou evento..." required></textarea>
-                    <button type="submit" class="cta-button" style="width: 100%; border-radius: 5px;">Enviar Mensagem</button>
-                </form>
-                <div class="contact-info">
-                    <h3 style="color: var(--gold); margin-bottom: 1rem;">Informações de Contacto</h3>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
+                <div class="contact-form-wrapper" data-aos="fade-right">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome Completo *</label>
+                            <input type="text" id="name" name="name" required placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+244 9XX XXX XXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Serviço de Interesse *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Selecione um serviço</option>
+                                <option value="eventos">Produção de Eventos</option>
+                                <option value="marketing">Marketing e Publicidade</option>
+                                <option value="fotografia">Fotografia e Videografia</option>
+                                <option value="imagem">Gestão de Imagem</option>
+                                <option value="musica">Produção Musical</option>
+                                <option value="consultoria">Consultoria Artística</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" name="message" required placeholder="Descreva o seu projeto ou evento..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <span class="spinner" id="spinner"></span>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info-cards" data-aos="fade-left">
+                    <div class="contact-card">
+                        <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
                         <div>
                             <h4>Telefone</h4>
                             <p>+244 900 000 000</p>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">Seg-Sáb: 8h-18h</p>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
+                    <div class="contact-card">
+                        <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
                         <div>
                             <h4>E-mail</h4>
                             <p>info@afproducoes.ao</p>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
+                    <div class="contact-card">
+                        <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <h4>Localização</h4>
                             <p>Luanda, Angola</p>
                         </div>
                     </div>
-                    <div class="social-links">
-                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <div>
+                        <h4 style="margin-bottom: 1rem;">Redes Sociais</h4>
+                        <div class="social-links-large">
+                            <a href="https://facebook.com" target="_blank" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://instagram.com" target="_blank" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://tiktok.com" target="_blank" class="social-link" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://linkedin.com" target="_blank" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://wa.me/244900000000" target="_blank" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 AF Produções. Todos os direitos reservados.</p>
-        <p style="color: var(--gold); margin-top: 0.5rem;">Transformando ideias em grandes experiências.</p>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>AF Produções</h4>
+                <p style="color: var(--text-secondary);">Transformamos ideias em grandes experiências. Sua parceira em produção de eventos, marketing e comunicação em Angola.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Início</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> Sobre Nós</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Serviços</a></li>
+                    <li><a href="#portfolio"><i class="fas fa-chevron-right"></i> Portfólio</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Produção de Eventos</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Marketing e Publicidade</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Fotografia e Vídeo</a></li>
+                    <li><a href="#services"><i class="fas fa-chevron-right"></i> Produção Musical</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Receba novidades e ofertas exclusivas.</p>
+                <form id="newsletterForm" style="display: flex; gap: 0.5rem;">
+                    <input type="email" placeholder="Seu e-mail" required style="flex: 1; padding: 0.8rem; background: var(--gray-700); border: 1px solid var(--gray-600); border-radius: 8px; color: white;">
+                    <button type="submit" style="padding: 0.8rem 1.2rem; background: var(--gold); border: none; border-radius: 8px; color: var(--black); font-weight: 700; cursor: pointer;">OK</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AF Produções. Todos os direitos reservados. | Desenvolvido com <i class="fas fa-heart" style="color: var(--gold);"></i> em Angola</p>
+        </div>
     </footer>
 
-    <a href="https://wa.me/244900000000" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Mensagem Enviada com Sucesso!</h2>
+            <p style="color: var(--text-secondary); margin: 1rem 0;">Agradecemos o seu contacto. A nossa equipa responderá em menos de 24 horas.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('successModal').classList.remove('active')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/244900000000?text=Olá! Gostaria de saber mais sobre os serviços da AF Produções." class="whatsapp-float" target="_blank" title="Fale connosco no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
+    <!-- Back to Top -->
+    <a href="#home" class="back-to-top" id="backToTop" title="Voltar ao topo">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script>
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 100
+        });
+
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursorDot.style.left = e.clientX - 3 + 'px';
+            cursorDot.style.top = e.clientY - 3 + 'px';
+        });
+        
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(1.5)';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+        });
+
+        // Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 3 + 1 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Typed Text
+        const typedElement = document.getElementById('typed');
+        const words = ['grandes experiências', 'eventos inesquecíveis', 'momentos únicos', 'espetáculos incríveis'];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                typedElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                setTimeout(() => { isDeleting = true; }, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+            }
+
+            setTimeout(typeEffect, isDeleting ? 50 : 100);
+        }
+        typeEffect();
+
+        // Header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
         
         hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
             navMenu.classList.toggle('active');
         });
 
-        // Close mobile menu when clicking a link
         document.querySelectorAll('.nav-menu a').forEach(link => {
             link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
                 navMenu.classList.remove('active');
             });
         });
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Active navigation based on scroll position
+        // Active navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a[data-section]');
+        
         window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-menu a');
-            
             let current = '';
-            
             sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (pageYOffset >= sectionTop - 200) {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
                     current = section.getAttribute('id');
                 }
             });
-
+            
             navLinks.forEach(link => {
                 link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
+                if (link.getAttribute('data-section') === current) {
                     link.classList.add('active');
                 }
             });
         });
 
-        // Form submission
-        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Portfolio filters
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    };
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // Contact form
+        const contactForm = document.getElementById('contactForm');
+        const successModal = document.getElementById('successModal');
+        const submitBtn = document.getElementById('submitBtn');
+        const spinner = document.getElementById('spinner');
+        
+        contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !phone || !message) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Show loading
+            submitBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+            
+            // Simulate sending
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                submitBtn.disabled = false;
+                successModal.classList.add('active');
+                contactForm.reset();
+            }, 1500);
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', () => {
+            successModal.classList.remove('active');
+        });
+        
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+            }
+        });
+
+        // Newsletter
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado por se inscrever na nossa newsletter!');
             this.reset();
         });
 
-        // Header scroll effect
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
-            } else {
-                header.style.boxShadow = 'none';
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        });
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                successModal.classList.remove('active');
             }
         });
     </script>
