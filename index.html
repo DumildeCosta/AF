@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AF Produções | Transformando Ideias em Grandes Experiências</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --gold: #c9a96e;
+            --gold-dark: #b8941f;
+            --white: #ffffff;
+            --gray: #1a1a1a;
+            --light-gray: #2a2a2a;
+            --text-gray: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--gold);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after, .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%230a0a0a"/><circle cx="500" cy="500" r="300" fill="%23c9a96e" opacity="0.1"/><circle cx="1200" cy="300" r="400" fill="%23c9a96e" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-gray);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 2px solid var(--gold);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(201, 169, 110, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--gold);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .mv-card {
+            background: var(--gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-member i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--gray);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.8);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        /* Partners */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .partner-logo {
+            background: var(--gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .partner-logo:hover {
+            background: var(--light-gray);
+            transform: scale(1.05);
+        }
+
+        /* News */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .news-content {
+            padding: 1.5rem;
+        }
+
+        .news-date {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            color: var(--white);
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border-radius: 50%;
+        }
+
+        /* Social */
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray);
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(10, 10, 10, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">AF<span>Produções</span></a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#about">Sobre Nós</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#partners">Parceiros</a></li>
+                <li><a href="#news">Notícias</a></li>
+                <li><a href="#contact">Contactos</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Transformamos ideias em grandes experiências.</h1>
+            <p>Sua parceira em produção de eventos, marketing, fotografia e comunicação corporativa em Angola.</p>
+            <a href="#contact" class="cta-button">Solicitar Orçamento</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre a AF Produções</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>A AF Produções nasceu com o propósito de transformar o cenário artístico e cultural angolano. Desde nossa fundação, trabalhamos incansavelmente para promover, desenvolver e valorizar talentos artísticos, oferecendo oportunidades de crescimento profissional e contribuindo para o fortalecimento da cultura e do entretenimento em Angola.</p>
+                    
+                    <div class="mission-vision">
+                        <div class="mv-card">
+                            <h3><i class="fas fa-bullseye"></i> Missão</h3>
+                            <p>Promover, desenvolver e valorizar talentos artísticos, oferecendo oportunidades de crescimento profissional e contribuindo para o fortalecimento da cultura e do entretenimento.</p>
+                        </div>
+                        <div class="mv-card">
+                            <h3><i class="fas fa-eye"></i> Visão</h3>
+                            <p>Ser uma produtora de referência em Angola e além-fronteiras, reconhecida pela qualidade, inovação e impacto positivo no desenvolvimento artístico.</p>
+                        </div>
+                    </div>
+
+                    <h3>Nossos Valores</h3>
+                    <p>Profissionalismo • Ética • Criatividade • Compromisso • Respeito • Trabalho em equipa • Valorização da cultura</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--gold); margin-bottom: 2rem;">Nossa Equipa</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <i class="fas fa-user-tie"></i>
+                            <h4>Ariclene Francisco</h4>
+                            <p>CEO e Fundador</p>
+                        </div>
+                        <div class="team-member">
+                            <i class="fas fa-user"></i>
+                            <h4>Adilson Sonhe</h4>
+                            <p>Diretor Geral</p>
+                        </div>
+                        <div class="team-member">
+                            <i class="fas fa-bullhorn"></i>
+                            <h4>Lemos</h4>
+                            <p>Marketing e Publicidade</p>
+                        </div>
+                        <div class="team-member">
+                            <i class="fas fa-user"></i>
+                            <h4>Graciete</h4>
+                            <p>Administração</p>
+                        </div>
+                        <div class="team-member">
+                            <i class="fas fa-paint-brush"></i>
+                            <h4>Barénio</h4>
+                            <p>Diretor Artístico</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: var(--gray);">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Produção de Eventos</h3>
+                    <p>Eventos corporativos, conferências, seminários e espetáculos com excelência e profissionalismo.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Marketing e Publicidade</h3>
+                    <p>Estratégias de comunicação, gestão de redes sociais e campanhas promocionais.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-camera"></i>
+                    <h3>Fotografia e Vídeo</h3>
+                    <p>Registo profissional de eventos, videoclipes, documentários e produções audiovisuais.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Gestão de Imagem</h3>
+                    <p>Comunicação corporativa, assessoria de imprensa e gestão de reputação.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Produção Musical</h3>
+                    <p>Produção de músicas, videoclipes e desenvolvimento artístico completo.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Consultoria Artística</h3>
+                    <p>Orientação criativa, planeamento de espetáculos e desenvolvimento de carreira.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portfólio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a1a1a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Evento Corporativo</text></svg>" alt="Evento">
+                    <div class="portfolio-overlay">
+                        <h4>Conferência Empresarial 2024</h4>
+                        <p>Produção completa para 500 participantes</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%232a2a2a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Showcase Musical</text></svg>" alt="Showcase">
+                    <div class="portfolio-overlay">
+                        <h4>Showcase AF Produções</h4>
+                        <p>Lançamento de novos talentos</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'><rect fill='%231a1a1a'/><text x='50%25' y='50%25' text-anchor='middle' fill='%23c9a96e' font-size='24'>Videoclipe</text></svg>" alt="Videoclipe">
+                    <div class="portfolio-overlay">
+                        <h4>Produção de Videoclipe</h4>
+                        <p>Artista: JF - Lançamento 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partners" style="background: var(--gray);">
+        <div class="container">
+            <h2 class="section-title">Clientes e Parceiros</h2>
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
+                    <p>Empresa Parceira 1</p>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
+                    <p>Empresa Parceira 2</p>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
+                    <p>Empresa Parceira 3</p>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-building" style="font-size: 3rem; color: var(--gold);"></i>
+                    <p>Empresa Parceira 4</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <blockquote style="font-style: italic; color: var(--text-gray);">
+                    "A AF Produções superou todas as nossas expectativas. Profissionalismo e criatividade excepcionais!"
+                </blockquote>
+                <p style="color: var(--gold); margin-top: 1rem;">— Cliente Corporativo</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="news">
+        <div class="container">
+            <h2 class="section-title">Notícias e Eventos</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-content">
+                        <p class="news-date">15 Junho 2026</p>
+                        <h3>Lançamento do Novo Videoclipe de JF</h3>
+                        <p>Estamos orgulhosos de anunciar o lançamento do mais recente trabalho do nosso artista JF.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-content">
+                        <p class="news-date">10 Junho 2026</p>
+                        <h3>AF Produções Anuncia Showcase Anual</h3>
+                        <p>Prepare-se para uma noite inesquecível com todos os artistas do nosso elenco.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-content">
+                        <p class="news-date">5 Junho 2026</p>
+                        <h3>Parceria Estratégica com Empresa de Eventos</h3>
+                        <p>Nova parceria promete revolucionar o mercado de eventos em Angola.</p>
+                        <a href="#" style="color: var(--gold); text-decoration: none;">Leia mais →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--gray);">
+        <div class="container">
+            <h2 class="section-title">Entre em Contacto</h2>
+            <div class="contact-grid">
+                <form class="contact-form">
+                    <input type="text" placeholder="Seu nome completo" required>
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <input type="tel" placeholder="Seu telefone">
+                    <textarea placeholder="Descreva seu projeto ou evento..." required></textarea>
+                    <button type="submit" class="cta-button" style="width: 100%; border-radius: 5px;">Enviar Mensagem</button>
+                </form>
+                <div class="contact-info">
+                    <h3 style="color: var(--gold); margin-bottom: 1rem;">Informações de Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>+244 900 000 000</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>E-mail</h4>
+                            <p>info@afproducoes.ao</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Localização</h4>
+                            <p>Luanda, Angola</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AF Produções. Todos os direitos reservados.</p>
+        <p style="color: var(--gold); margin-top: 0.5rem;">Transformando ideias em grandes experiências.</p>
+    </footer>
+
+    <a href="https://wa.me/244900000000" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+            this.reset();
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
